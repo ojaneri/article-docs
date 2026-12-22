@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.4.0 — 2026-12-22
+
+### Added — `plan`, `manifest`, `package`, `review ledger`, `refcheck`, `build`, `anon`, `methods`
+Eight commands (`bin/extras.mjs`, documented in `EXTRAS.md`) built from failures in real papers:
+a frozen measurement plan whose `check` says whether the bench may be dismantled; a hash-chained
+provenance log mapping each number to its script and raw inputs; an evidence package with
+credits, checksums and RO-Crate metadata; a ledger of review findings that recognises rejected
+ones and says when only experiments remain; Crossref and DOI-resolver reference checks; a build
+that counts pages and spill; author-name removal for outside reviewers; and a Methods draft that
+keeps unmeasured work marked as planned. No dependencies added.
+
 ## v1.3.0 — 2026-11-03
 
 ### Added — `/artdocs:virtual-review` and `VIRTUAL-REVIEWERS.md`

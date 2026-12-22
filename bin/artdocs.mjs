@@ -10,6 +10,7 @@ import { join, dirname, basename, extname, relative, sep, resolve } from 'node:p
 import { fileURLToPath } from 'node:url';
 import { execSync, spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
+import { runExtras, EXTRAS_USAGE } from './extras.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url))); // article-docs/
 const SITE_ROOT = dirname(ROOT);
@@ -2808,6 +2809,7 @@ COMMANDS:
     [--abstract-max <n>] [--json]           exit 1 while any S0 finding remains
   export onboarding --format md           Write .generated/onboarding.md
   export audit --format json              Write .generated/audit.json with plane coverage
+${EXTRAS_USAGE}
 `);
 }
 
@@ -2907,7 +2909,12 @@ switch (cmd) {
     console.error('Unknown git subcommand. Options: drift');
     process.exit(1);
 
+  case 'plan': case 'manifest': case 'package': case 'refcheck': case 'build': case 'anon': case 'methods':
+    await runExtras(cmd, rest, { ROOT, SITE_ROOT });
+    break;
+
   case 'review':
+    if (rest[0] === 'ledger') { await runExtras('review', rest, { ROOT, SITE_ROOT }); break; }
     if (rest[0] === 'lint') {
       const valued = ['--pdf', '--pages-max', '--abstract-max'];
       let tex = null;
