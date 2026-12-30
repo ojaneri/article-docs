@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added — merit, AI-style and similarity reports
+Three skills that write a PDF with one layout: summary first, then the paper's text with a score beside every
+paragraph, red for what is criticised or removed and blue for what is proposed or inserted.
+- `merit-report`: strength per paragraph by a reviewer panel, findings with the lead's check, verdict by the
+  severity rule.
+- `ai-marks-report`: marks of AI-style writing, before and after a rewording. A style index, not a detector.
+- `similarity-report`: text shared with the files you give it, coloured by source.
+
+Scripts in `skills/reports/` (Python 3.10+, standard library only, offline; the core CLI still needs only Node),
+procedure in `skills/playbooks/reports.md`. `upgrade` keeps both current.
+
 ## v1.3.0 — 2026-11-03
 
 ### Added — `/artdocs:virtual-review` and `VIRTUAL-REVIEWERS.md`

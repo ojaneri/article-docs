@@ -1679,6 +1679,11 @@ const FRAMEWORK_OWNED = [
   'VIRTUAL-REVIEWERS.md',
   join('skills', 'templates', 'skill-template.md'),
   join('skills', 'playbooks', 'README.md'),
+  join('skills', 'playbooks', 'reports.md'),
+  join('skills', 'reports', 'report_common.py'),
+  join('skills', 'reports', 'merit_report.py'),
+  join('skills', 'reports', 'ai_marks_report.py'),
+  join('skills', 'reports', 'similarity_report.py'),
 ];
 
 /**
